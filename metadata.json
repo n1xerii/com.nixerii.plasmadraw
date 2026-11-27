@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "hillmanniklas@gmail.com",
+                "Name": "Nixerii"
+            }
+        ],
+        "Category": "Graphics",
+        "Description": "Draw on the desktop.",
+        "Icon": "image-video",
+        "Id": "com.nixerii.plasmadraw",
+        "License": "GPL-3.0",
+        "Name": "Plasma Draw",
+        "Version": "1.0",
+        "Website": "https://github.com/n1xerii/com.nixerii.plasmadraw"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}
