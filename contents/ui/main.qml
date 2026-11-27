@@ -25,11 +25,13 @@ PlasmoidItem {
 
         visible: false
         visibility: Window.FullScreen
+        color: "transparent"
 
         flags: Qt.Window |
             Qt.FramelessWindowHint |
             Qt.WindowStaysOnTopHint
 
+        // for drawing
         property bool drawingEnabled: true
         property var strokes: []
         property var currentStroke: []
