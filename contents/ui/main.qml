@@ -78,7 +78,7 @@ PlasmoidItem {
 
             MouseArea {
                 anchors.fill: parent
-                enabled: true//overlay.drawingEnabled
+                enabled: true
 
                 onPressed: (mouse) => {
                     overlay.currentStroke = [
@@ -109,7 +109,7 @@ PlasmoidItem {
 
             TapHandler {
                 acceptedButtons: Qt.RightButton
-                onTapped: console.log("right clicked")
+                onTapped: console.log("right click")
             }
         }
 
