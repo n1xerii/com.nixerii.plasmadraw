@@ -19,6 +19,9 @@ PlasmoidItem {
         width: parent.width
         height: parent.height
 
+        text: "OPEN"
+        font.bold: true
+        font.pointSize: 12
 
         onClicked: {
             overlay.visible = !overlay.visible;
@@ -124,7 +127,9 @@ PlasmoidItem {
                 rightMargin: 80
             }
 
-            text: "Clear"
+            text: "CLEAR"
+            font.bold: true
+            font.pointSize: 20
 
             onClicked: {
                 overlay.strokes = []
