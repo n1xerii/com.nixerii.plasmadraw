@@ -14,6 +14,11 @@ PlasmoidItem {
 
     Button {
         id: showOverlay
+        enabled: true
+
+        width: parent.width
+        height: parent.height
+
 
         onClicked: {
             overlay.visible = !overlay.visible;
@@ -108,12 +113,15 @@ PlasmoidItem {
         Button {
             id: clearButton
 
-            z: 10
+            z: 2
+            width: 200
+            height: 120
+
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: 70
-                rightMargin: 20
+                topMargin: 80
+                rightMargin: 80
             }
 
             text: "Clear"
