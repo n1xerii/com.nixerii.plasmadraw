@@ -14,6 +14,9 @@ PlasmoidItem {
 
     property bool overlayActive: false;
 
+    property bool clearOnDraw: plasmoid.configuration.clearOnDraw;
+    property bool clearOnRelease: plasmoid.configuration.clearOnRelease;
+
     Button {
         id: showOverlay
 
@@ -27,7 +30,7 @@ PlasmoidItem {
         onClicked: {
             // make overlay visible
             //overlay.visible = !overlay.visible;
-            
+
             overlayActive = !overlayActive;
 
             // enable mouse
@@ -108,6 +111,12 @@ PlasmoidItem {
                 }
 
                 onReleased: {
+                    if (clearOnRelease) {
+                        clearDrawings();
+                        return;
+                    }
+                    if (clearOnDraw) return;
+
                     overlay.strokes = overlay.strokes.concat([
                         overlay.currentStroke
                     ])
@@ -137,9 +146,7 @@ PlasmoidItem {
             font.pointSize: 20
 
             onClicked: {
-                overlay.strokes = []
-                overlay.currentStroke = []
-                canvas.requestPaint()
+                clearDrawings();
             }
         }
 
@@ -149,5 +156,10 @@ PlasmoidItem {
         }
     }
 
-    // make function for enabling/disabling mouse area and/or other components
+
+    function clearDrawings() {
+        overlay.strokes = []
+        overlay.currentStroke = []
+        canvas.requestPaint()
+    }
 }
