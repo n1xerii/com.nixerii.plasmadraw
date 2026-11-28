@@ -106,11 +106,6 @@ PlasmoidItem {
                     canvas.requestPaint()
                 }
             }
-
-            TapHandler {
-                acceptedButtons: Qt.RightButton
-                onTapped: console.log("right click")
-            }
         }
 
         Button {
