@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.plasma.components
 import org.kde.plasma.plasmoid
-import org.kde.plasma.core
+import org.kde.plasma.core as PlasmaCore
 
 PlasmoidItem {
     id: widget
