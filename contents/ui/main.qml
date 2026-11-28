@@ -10,11 +10,12 @@ PlasmoidItem {
     id: widget
     visible: true
 
-    //Plasmoid.backgroundHints: Types.NoBackground
+    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+
+    property bool overlayActive: false;
 
     Button {
         id: showOverlay
-        enabled: true
 
         width: parent.width
         height: parent.height
@@ -24,16 +25,25 @@ PlasmoidItem {
         font.pointSize: 12
 
         onClicked: {
-            overlay.visible = !overlay.visible;
+            // make overlay visible
+            //overlay.visible = !overlay.visible;
+            
+            overlayActive = !overlayActive;
+
+            // enable mouse
+            //mouseDraw.enabled = !mouseDraw.enabled;
         }
     }
 
     Window {
         id: overlay
 
-        visible: false
-        visibility: Window.FullScreen
+        // visible when open is clicked
+        //visible: false
+        
+        visibility: overlayActive ? Window.FullScreen : Window.Hidden // overlay.visible ? Window.FullScreen : false
         color: "transparent"
+        opacity: 0
 
         flags: Qt.Window |
             Qt.FramelessWindowHint |
@@ -52,7 +62,7 @@ PlasmoidItem {
                 const ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)
 
-                ctx.lineWidth = 4
+                ctx.lineWidth = 3
                 ctx.lineCap = "round"
                 ctx.lineJoin = "round"
                 ctx.strokeStyle = "#ff3333"
@@ -77,8 +87,8 @@ PlasmoidItem {
             }
 
             MouseArea {
+                id: mouseDraw
                 anchors.fill: parent
-                enabled: true
 
                 onPressed: (mouse) => {
                     overlay.currentStroke = [
@@ -135,7 +145,9 @@ PlasmoidItem {
 
         Shortcut {
             sequence: "Escape"
-            onActivated: overlay.visible = false
+            onActivated: overlayActive = false;
         }
-}
+    }
+
+    // make function for enabling/disabling mouse area and/or other components
 }
