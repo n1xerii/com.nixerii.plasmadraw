@@ -28,23 +28,14 @@ PlasmoidItem {
         font.pointSize: 12
 
         onClicked: {
-            // make overlay visible
-            //overlay.visible = !overlay.visible;
-
             overlayActive = !overlayActive;
-
-            // enable mouse
-            //mouseDraw.enabled = !mouseDraw.enabled;
         }
     }
 
     Window {
         id: overlay
-
-        // visible when open is clicked
-        //visible: false
         
-        visibility: overlayActive ? Window.FullScreen : Window.Hidden // overlay.visible ? Window.FullScreen : false
+        visibility: overlayActive ? Window.FullScreen : Window.Hidden
         color: "transparent"
         opacity: 0
 
@@ -145,9 +136,7 @@ PlasmoidItem {
             font.bold: true
             font.pointSize: 20
 
-            onClicked: {
-                clearDrawings();
-            }
+            onClicked: { clearDrawings(); }
         }
 
         Shortcut {
@@ -155,7 +144,6 @@ PlasmoidItem {
             onActivated: overlayActive = false;
         }
     }
-
 
     function clearDrawings() {
         overlay.strokes = []

@@ -3,9 +3,6 @@
     <kcfgfile name=""/>
 
     <group name="General">
-        <entry name="reset" type="String">
-            <default></default>
-        </entry>
         <entry name="clearOnDraw" type="Bool">
             <default>false</default>
         </entry>

@@ -18,14 +18,6 @@ Kirigami.FormLayout {
         Kirigami.FormData.label: i18n("General")
     }
 
-    QQL.RowLayout {
-        QQC.TextField {
-            id: reset
-
-            placeholderText: i18n("test")
-        }
-    }
-
     QQC.CheckBox {
         id: clearOnDraw
 
