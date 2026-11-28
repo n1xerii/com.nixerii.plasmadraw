@@ -43,11 +43,12 @@ PlasmoidItem {
             Qt.FramelessWindowHint |
             Qt.WindowStaysOnTopHint
 
-        // for drawing
         property bool drawingEnabled: true
         property var strokes: []
         property var currentStroke: []
 
+        property int expectedSize: plasmoid.configuration.drawSize
+        property string expectedColor: plasmoid.configuration.color
         property string expectedShape: getTipShape()
 
         function getTipShape() {
@@ -71,11 +72,11 @@ PlasmoidItem {
             onPaint: {
                 const ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)
- 
-                ctx.lineWidth = 10
-                ctx.lineCap = overlay.expectedShape //ctx.lineCap = "round"
+
+                ctx.lineWidth = overlay.expectedSize
+                ctx.lineCap = overlay.expectedShape
                 ctx.lineJoin = "round"
-                ctx.strokeStyle = "#ff3333"
+                ctx.strokeStyle = overlay.expectedColor //"#ff3333"
 
                 function drawStroke(points) {
                     if (points.length < 2) return
