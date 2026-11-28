@@ -10,7 +10,7 @@ PlasmoidItem {
     id: widget
     visible: true
 
-    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+    //Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
     property bool overlayActive: false;
 
