@@ -48,6 +48,22 @@ PlasmoidItem {
         property var strokes: []
         property var currentStroke: []
 
+        property string expectedShape: getTipShape()
+
+        function getTipShape() {
+            switch (plasmoid.configuration.tipShape) {
+                case 0:
+                    return "round"
+                    break;
+                case 1:
+                    return "square"
+                    break;
+                default:
+                    return "round"
+                    break;
+            }
+        }
+
         Canvas {
             id: canvas
             anchors.fill: parent
@@ -55,9 +71,9 @@ PlasmoidItem {
             onPaint: {
                 const ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)
-
-                ctx.lineWidth = 3
-                ctx.lineCap = "round"
+ 
+                ctx.lineWidth = 10
+                ctx.lineCap = overlay.expectedShape //ctx.lineCap = "round"
                 ctx.lineJoin = "round"
                 ctx.strokeStyle = "#ff3333"
 
