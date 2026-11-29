@@ -3,13 +3,13 @@
     <kcfgfile name=""/>
 
     <group name="General">
-        <entry name="drawSize" type="Int">
+        <entry name="brushSize" type="Int">
             <default>5</default>
         </entry>
-        <entry name="color" type="String">
+        <entry name="brushColor" type="String">
             <default>#ff3333</default>
         </entry>
-        <entry name="tipShape" type="Int">
+        <entry name="brushShape" type="Int">
             <default>0</default>
         </entry>
         <entry name="clearOnDraw" type="Bool">

@@ -8,21 +8,20 @@ import org.kde.kirigami as Kirigami
 Kirigami.FormLayout {
     id: page
 
+    property alias cfg_brushSize: brushSize.value
+    property alias cfg_brushShape: brushShape.currentIndex
+    property alias cfg_brushColor: brushColor.text
+
     property alias cfg_clearOnDraw: clearOnDraw.checked
     property alias cfg_clearOnRelease: clearOnRelease.checked
 
-    property alias cfg_drawSize: drawSize.value
-    property alias cfg_tipShape: tipShape.currentIndex
-    property alias cfg_color: color.text
-
     Kirigami.Separator {
         Kirigami.FormData.isSection: true
-        Kirigami.FormData.label: i18n("Drawing")
+        Kirigami.FormData.label: i18n("Brush")
     }
 
-    // drawing
     QQC.SpinBox {
-        id: drawSize
+        id: brushSize
 
         from: 1
         to: 99
@@ -31,20 +30,25 @@ Kirigami.FormLayout {
         Kirigami.FormData.label: i18n("Size:")
     }
     QQC.TextField {
-        id: color
+        id: brushColor
 
         placeholderText: i18n("default: #ff3333")
         Kirigami.FormData.label: i18n("Color:")
     }
     QQC.ComboBox {
-        id: tipShape
+        id: brushShape
 
         model: ["round", "square"]
 
-        Kirigami.FormData.label: i18n("Tip shape:")
+        Kirigami.FormData.label: i18n("Shape:")
     }
 
-    // clearing
+
+    Kirigami.Separator {
+        Kirigami.FormData.isSection: true
+        Kirigami.FormData.label: i18n("Other")
+    }
+
     QQC.CheckBox {
         id: clearOnDraw
 

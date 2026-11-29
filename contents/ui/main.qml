@@ -47,12 +47,12 @@ PlasmoidItem {
         property var strokes: []
         property var currentStroke: []
 
-        property int expectedSize: plasmoid.configuration.drawSize
-        property string expectedColor: plasmoid.configuration.color
-        property string expectedShape: getTipShape()
+        property int expectedSize: plasmoid.configuration.brushSize
+        property string expectedColor: plasmoid.configuration.brushColor
+        property string expectedShape: getBrushShape()
 
-        function getTipShape() {
-            switch (plasmoid.configuration.tipShape) {
+        function getBrushShape() {
+            switch (plasmoid.configuration.brushShape) {
                 case 0:
                     return "round"
                     break;
