@@ -139,8 +139,8 @@ PlasmoidItem {
             id: clearButton
 
             z: 2
-            width: 200
-            height: 120
+            width: 140
+            height: 100
 
             anchors {
                 top: parent.top
