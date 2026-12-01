@@ -15,6 +15,9 @@ Kirigami.FormLayout {
     property alias cfg_clearOnDraw: clearOnDraw.checked
     property alias cfg_clearOnRelease: clearOnRelease.checked
 
+    property alias cfg_openText: openText.text
+    property alias cfg_openTextSize: openTextSize.value
+
     Kirigami.Separator {
         Kirigami.FormData.isSection: true
         Kirigami.FormData.label: i18n("Brush")
@@ -58,5 +61,21 @@ Kirigami.FormLayout {
         id: clearOnRelease
 
         Kirigami.FormData.label: i18n("Clear on release:")
+    }
+
+    QQL.RowLayout {
+        Kirigami.FormData.label: i18n("Open Button:")
+        QQC.TextField {
+            id: openText
+
+            placeholderText: i18n("default: Open")
+        }
+        QQC.SpinBox {
+            id: openTextSize
+
+            value: 16
+            from: 1
+            to: 99
+        }
     }
 }

@@ -23,9 +23,9 @@ PlasmoidItem {
         width: parent.width
         height: parent.height
 
-        text: "OPEN"
+        text: plasmoid.configuration.openText
         font.bold: true
-        font.pointSize: 12
+        font.pointSize: plasmoid.configuration.openTextSize
 
         onClicked: {
             overlayActive = !overlayActive;
