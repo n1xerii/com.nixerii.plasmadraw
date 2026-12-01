@@ -51,6 +51,8 @@ PlasmoidItem {
         property string expectedColor: plasmoid.configuration.brushColor
         property string expectedShape: getBrushShape()
 
+        property string expectedJoin: getJoin()
+
         function getBrushShape() {
             switch (plasmoid.configuration.brushShape) {
                 case 0:
@@ -58,6 +60,20 @@ PlasmoidItem {
                     break;
                 case 1:
                     return "square"
+                    break;
+                default:
+                    return "round"
+                    break;
+            }
+        }
+
+        function getJoin() {
+            switch (overlay.expectedShape) {
+                case "round":
+                    return "round"
+                    break;
+                case "square":
+                    return "bevel"
                     break;
                 default:
                     return "round"
@@ -75,7 +91,7 @@ PlasmoidItem {
 
                 ctx.lineWidth = overlay.expectedSize
                 ctx.lineCap = overlay.expectedShape
-                ctx.lineJoin = "round"
+                ctx.lineJoin = overlay.expectedJoin
                 ctx.strokeStyle = overlay.expectedColor //"#ff3333"
 
                 function drawStroke(points) {
