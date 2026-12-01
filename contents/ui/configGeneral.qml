@@ -8,13 +8,16 @@ import org.kde.kirigami as Kirigami
 Kirigami.FormLayout {
     id: page
 
+    // brush
     property alias cfg_brushSize: brushSize.value
     property alias cfg_brushShape: brushShape.currentIndex
     property alias cfg_brushColor: brushColor.text
 
+    // clearing
     property alias cfg_clearOnDraw: clearOnDraw.checked
     property alias cfg_clearOnRelease: clearOnRelease.checked
 
+    // open button
     property alias cfg_openText: openText.text
     property alias cfg_openTextSize: openTextSize.value
 
