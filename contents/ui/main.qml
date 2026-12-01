@@ -151,7 +151,7 @@ PlasmoidItem {
 
             text: "CLEAR"
             font.bold: true
-            font.pointSize: 20
+            font.pointSize: 16
 
             onClicked: { clearDrawings(); }
         }
