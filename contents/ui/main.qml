@@ -51,6 +51,7 @@ PlasmoidItem {
         property int expectedSize: plasmoid.configuration.brushSize
         property string expectedColor: plasmoid.configuration.brushColor
         property string expectedShape: getBrushShape()
+        property double expectedOpacity: plasmoid.configuration.canvasOpacity
 
         property string expectedJoin: getJoin()
 
@@ -85,6 +86,7 @@ PlasmoidItem {
         Canvas {
             id: canvas
             anchors.fill: parent
+            opacity: overlay.expectedOpacity
 
             onPaint: {
                 const ctx = getContext("2d")
@@ -93,7 +95,7 @@ PlasmoidItem {
                 ctx.lineWidth = overlay.expectedSize
                 ctx.lineCap = overlay.expectedShape
                 ctx.lineJoin = overlay.expectedJoin
-                ctx.strokeStyle = overlay.expectedColor //"#ff3333"
+                ctx.strokeStyle = overlay.expectedColor
 
                 function drawStroke(points) {
                     if (points.length < 2) return
