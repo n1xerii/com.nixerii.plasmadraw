@@ -88,6 +88,12 @@ PlasmoidItem {
             anchors.fill: parent
             opacity: overlay.expectedOpacity
 
+            function clearDrawings() {
+                overlay.strokes = []
+                overlay.currentStroke = []
+                canvas.requestPaint()
+            }
+
             onPaint: {
                 const ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)
@@ -139,7 +145,7 @@ PlasmoidItem {
 
                 onReleased: {
                     if (clearOnRelease) {
-                        clearDrawings();
+                        canvas.clearDrawings();
                         return;
                     }
                     if (clearOnDraw) return;
@@ -187,6 +193,9 @@ PlasmoidItem {
                 right: parent.right
                 topMargin: 200
                 rightMargin: 80
+                onClicked: { 
+                    canvas.clearDrawings(); 
+                }
             }
 
             text: "COLOR"
@@ -208,11 +217,5 @@ PlasmoidItem {
             sequence: "Escape"
             onActivated: overlayActive = false;
         }
-    }
-
-    function clearDrawings() {
-        overlay.strokes = []
-        overlay.currentStroke = []
-        canvas.requestPaint()
     }
 }
