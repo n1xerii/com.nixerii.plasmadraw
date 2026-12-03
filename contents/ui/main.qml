@@ -2,6 +2,7 @@ import QtQml
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
+import QtQuick.Dialogs
 import org.kde.plasma.components
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -170,6 +171,35 @@ PlasmoidItem {
             font.pointSize: 16
 
             onClicked: { clearDrawings(); }
+        }
+
+        Button {
+            id: colorPick
+
+            z: 2
+            width: 100
+            height: 70
+
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: 200
+                rightMargin: 80
+            }
+
+            text: "COLOR"
+            font.bold: true
+            font.pointSize: 12
+
+            onClicked: colorPicker.open()
+        }
+
+        ColorDialog {
+            id: colorPicker
+
+            onAccepted: {
+                plasmoid.configuration.brushColor = selectedColor;
+            }
         }
 
         Shortcut {
