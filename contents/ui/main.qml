@@ -160,56 +160,78 @@ PlasmoidItem {
             }
         }
 
-        Button {
-            id: clearButton
+        Rectangle {
+            id: toolboxBackgroundFill
 
-            z: 2
-            width: 140
-            height: 100
+            z: 1
+            Layout.fillWidth: true
+
+            width: 250
+            height: 80
+
+            color: "black"
+            radius: 12
 
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: 80
-                rightMargin: 80
+                topMargin: 50
+                rightMargin: 150
             }
 
-            text: "CLEAR"
-            font.bold: true
-            font.pointSize: 16
+            RowLayout {
+                id: toolboxLayout
 
-            onClicked: { clearDrawings(); }
-        }
+                z: 1
+                spacing: 8
 
-        Button {
-            id: colorPick
-
-            z: 2
-            width: 100
-            height: 70
-
-            anchors {
-                top: parent.top
-                right: parent.right
-                topMargin: 200
-                rightMargin: 80
-                onClicked: { 
-                    canvas.clearDrawings(); 
+                anchors {
+                    top: parent.top
+                    right: parent.right
                 }
-            }
 
-            text: "COLOR"
-            font.bold: true
-            font.pointSize: 12
+                width: parent.width
+                height: parent.height
 
-            onClicked: colorPicker.open()
-        }
+                Button {
+                    id: clearButton
+                    Layout.fillWidth: true
 
-        ColorDialog {
-            id: colorPicker
+                    z: 3
+                    width: 140
+                    height: 100
 
-            onAccepted: {
-                plasmoid.configuration.brushColor = selectedColor;
+                    text: "CLEAR"
+                    font.bold: true
+                    font.pointSize: 16
+
+                    onClicked: { 
+                        canvas.clearDrawings(); 
+                    }
+                }
+
+                Button {
+                    id: colorPick
+                    Layout.fillWidth: true
+
+                    z: 3
+                    width: 100
+                    height: 70
+
+                    text: "COLOR"
+                    font.bold: true
+                    font.pointSize: 12
+
+                    onClicked: colorPicker.open()
+                }
+
+                ColorDialog {
+                    id: colorPicker
+
+                    onAccepted: {
+                        plasmoid.configuration.brushColor = selectedColor;
+                    }
+                }
             }
         }
 
