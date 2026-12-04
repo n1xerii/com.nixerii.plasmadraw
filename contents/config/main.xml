@@ -22,6 +22,7 @@
             <default>1.0</default>
         </entry>
         <entry name="openText" type="String">
+            <default>🖌️</default>
         </entry>
     </group>
 </kcfg>

@@ -18,7 +18,7 @@ Kirigami.FormLayout {
     property alias cfg_clearOnRelease: clearOnRelease.checked
     property alias cfg_canvasOpacity: canvasOpacity.value
 
-    // open button
+    // launcher
     property alias cfg_openText: openText.text
 
 
@@ -90,12 +90,11 @@ Kirigami.FormLayout {
     }
 
     QQL.RowLayout {
-        Kirigami.FormData.label: i18n("Open Button:")
+        Kirigami.FormData.label: i18n("Launcher Button:")
         QQC.TextField {
             id: openText
 
-            placeholderText: i18n("default: Open")
-        }
+            placeholderText: i18n("default: 🖌️")
         }
     }
 }
