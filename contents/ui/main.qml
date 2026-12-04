@@ -24,9 +24,19 @@ PlasmoidItem {
         width: parent.width
         height: parent.height
 
-        text: plasmoid.configuration.openText
-        font.bold: true
-        font.pointSize: plasmoid.configuration.openTextSize
+        anchors.fill: parent
+
+        contentItem: Text {
+            text: plasmoid.configuration.openText
+            font.bold: true
+            font.pixelSize: parent.height * 0.4
+            color: "white"
+
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+
+            anchors.fill: parent
+        }
 
         onClicked: {
             overlayActive = !overlayActive;

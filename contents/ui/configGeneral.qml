@@ -20,7 +20,6 @@ Kirigami.FormLayout {
 
     // open button
     property alias cfg_openText: openText.text
-    property alias cfg_openTextSize: openTextSize.value
 
 
     Kirigami.Separator {
@@ -97,12 +96,6 @@ Kirigami.FormLayout {
 
             placeholderText: i18n("default: Open")
         }
-        QQC.SpinBox {
-            id: openTextSize
-
-            value: 16
-            from: 1
-            to: 99
         }
     }
 }
