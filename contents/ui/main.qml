@@ -164,13 +164,13 @@ PlasmoidItem {
             id: toolboxBackgroundFill
 
             z: 1
-            Layout.fillWidth: true
-
             width: 250
             height: 80
 
             color: "black"
             radius: 12
+            border.color: "white"
+            border.width: 5
 
             anchors {
                 top: parent.top
@@ -182,7 +182,7 @@ PlasmoidItem {
             RowLayout {
                 id: toolboxLayout
 
-                z: 1
+                z: 2
                 spacing: 8
 
                 anchors {
@@ -194,42 +194,65 @@ PlasmoidItem {
                 height: parent.height
 
                 Button {
-                    id: clearButton
-                    Layout.fillWidth: true
-
-                    z: 3
-                    width: 140
-                    height: 100
-
-                    text: "CLEAR"
-                    font.bold: true
-                    font.pointSize: 16
-
-                    onClicked: { 
-                        canvas.clearDrawings(); 
-                    }
-                }
-
-                Button {
                     id: colorPick
                     Layout.fillWidth: true
-
+                    Layout.fillHeight: true
                     z: 3
-                    width: 100
-                    height: 70
 
-                    text: "COLOR"
-                    font.bold: true
-                    font.pointSize: 12
+                    contentItem: Text {
+                        text: "🎨"
+                        font.bold: true
+                        font.pixelSize: parent.height * 0.60
+
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+
+                        anchors.fill: parent
+                    }
 
                     onClicked: colorPicker.open()
                 }
-
                 ColorDialog {
                     id: colorPicker
 
                     onAccepted: {
                         plasmoid.configuration.brushColor = selectedColor;
+                    }
+                }
+
+                SpinBox {
+                    id: brushSize
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    z: 3
+
+                    value: 5
+                    from: 1
+                    to: 99
+
+                    onValueModified: {
+                        plasmoid.configuration.brushSize = value;
+                    }
+                }
+                Button {
+                    id: clearButton
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    z: 3
+
+                    contentItem: Text {
+                        text: "🗑️"
+                        font.bold: true
+                        font.pixelSize: parent.height * 0.60
+
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+
+                        anchors.fill: parent
+                    }
+
+                    onClicked: { 
+                        canvas.clearDrawings(); 
                     }
                 }
             }

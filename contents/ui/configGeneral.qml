@@ -31,9 +31,9 @@ Kirigami.FormLayout {
     QQC.SpinBox {
         id: brushSize
 
+        value: 5
         from: 1
         to: 99
-        value: 5
 
         Kirigami.FormData.label: i18n("Size:")
     }
