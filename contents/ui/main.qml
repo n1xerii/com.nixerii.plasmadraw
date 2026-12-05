@@ -48,7 +48,6 @@ PlasmoidItem {
         
         visibility: overlayActive ? Window.FullScreen : Window.Hidden
         color: "transparent"
-        opacity: 0
 
         flags: Qt.Window |
             Qt.FramelessWindowHint |
