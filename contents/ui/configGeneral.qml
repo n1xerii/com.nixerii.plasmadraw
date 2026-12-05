@@ -13,11 +13,13 @@ Kirigami.FormLayout {
     property alias cfg_brushShape: brushShape.currentIndex
     property alias cfg_brushColor: brushColor.text
 
+    property alias cfg_canvasOpacity: canvasOpacity.value
+
     // overlay & canvas
+    property alias cfg_overlayTransparent: overlayTransparent.checked
+    property alias cfg_overlayColor: overlayColor.currentIndex
     property alias cfg_clearOnDraw: clearOnDraw.checked
     property alias cfg_clearOnRelease: clearOnRelease.checked
-    property alias cfg_overlayTransparent: overlayTransparent.checked
-    property alias cfg_canvasOpacity: canvasOpacity.value
 
     // launcher
     property alias cfg_openText: openText.text
@@ -77,6 +79,13 @@ Kirigami.FormLayout {
         id: overlayTransparent
 
         Kirigami.FormData.label: i18n("Draw over screen:")
+    }
+    QQC.ComboBox {
+        id: overlayColor
+
+        model: ["Grey", "White", "Black"]
+
+        Kirigami.FormData.label: i18n("Canvas color:")
     }
     QQC.CheckBox {
         id: clearOnDraw

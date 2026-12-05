@@ -47,7 +47,6 @@ PlasmoidItem {
         id: overlay
         
         visibility: overlayActive ? Window.FullScreen : Window.Hidden
-        color: plasmoid.configuration.overlayTransparent ? "transparent" : "grey" //"transparent"
 
         flags: Qt.Window |
             Qt.FramelessWindowHint |
@@ -63,6 +62,8 @@ PlasmoidItem {
         property double expectedOpacity: plasmoid.configuration.canvasOpacity
 
         property string expectedJoin: getJoin()
+
+        color: plasmoid.configuration.overlayTransparent ? "transparent" : getCanvasColor()
 
         function getBrushShape() {
             switch (plasmoid.configuration.brushShape) {
@@ -88,6 +89,23 @@ PlasmoidItem {
                     break;
                 default:
                     return "round"
+                    break;
+            }
+        }
+
+        function getCanvasColor() {
+            switch (plasmoid.configuration.overlayColor) {
+                case 0:
+                    return "grey"
+                    break;
+                case 1:
+                    return "white"
+                    break;
+                case 2:
+                    return "black"
+                    break;
+                default:
+                    return "grey"
                     break;
             }
         }
