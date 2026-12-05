@@ -5,11 +5,11 @@
   
 
 > [!NOTE]  
-> **🔷 - FEATURES**
+> **🔷 FEATURES**
 > - Draw over screen.
 > - Brush settings(size, color, opacity, shape)
 > - Canvas colors.
 > - Clear on draw/release.
-> **📔 - PLANNED**
+> **📔 PLANNED**
 > - Support for different brush strokes on canvas at once.
 > - More background colors.
