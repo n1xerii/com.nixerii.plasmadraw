@@ -10,6 +10,8 @@
 > - Brush settings(size, color, opacity, shape)
 > - Canvas colors.
 > - Clear on draw/release.
+  
+> [!NOTE]
 > **📔 PLANNED**
 > - Support for different brush strokes on canvas at once.
 > - More background colors.
