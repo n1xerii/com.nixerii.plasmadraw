@@ -1,4 +1,4 @@
-# PLASMADRAW
+# PLASMA DRAW
  KDE Plasma widget for launching a window canvas to draw over the screen or on an empty canvas.  
 
 **KDE STORE:**  
