@@ -13,9 +13,10 @@ Kirigami.FormLayout {
     property alias cfg_brushShape: brushShape.currentIndex
     property alias cfg_brushColor: brushColor.text
 
-    // canvas
+    // overlay & canvas
     property alias cfg_clearOnDraw: clearOnDraw.checked
     property alias cfg_clearOnRelease: clearOnRelease.checked
+    property alias cfg_overlayTransparent: overlayTransparent.checked
     property alias cfg_canvasOpacity: canvasOpacity.value
 
     // launcher
@@ -49,25 +50,8 @@ Kirigami.FormLayout {
 
         Kirigami.FormData.label: i18n("Shape:")
     }
-
-
-    Kirigami.Separator {
-        Kirigami.FormData.isSection: true
-        Kirigami.FormData.label: i18n("Canvas")
-    }
-
-    QQC.CheckBox {
-        id: clearOnDraw
-
-        Kirigami.FormData.label: i18n("Clear on draw:")
-    }
-    QQC.CheckBox {
-        id: clearOnRelease
-
-        Kirigami.FormData.label: i18n("Clear on release:")
-    }
     QQL.RowLayout {
-        Kirigami.FormData.label: i18n("Canvas opacity:")
+        Kirigami.FormData.label: i18n("Brush opacity:")
         QQC.Slider {
             id: canvasOpacity
 
@@ -81,6 +65,28 @@ Kirigami.FormLayout {
 
             text: canvasOpacity.value
         }
+    }
+
+
+    Kirigami.Separator {
+        Kirigami.FormData.isSection: true
+        Kirigami.FormData.label: i18n("Canvas")
+    }
+
+    QQC.CheckBox {
+        id: overlayTransparent
+
+        Kirigami.FormData.label: i18n("Draw over screen:")
+    }
+    QQC.CheckBox {
+        id: clearOnDraw
+
+        Kirigami.FormData.label: i18n("Clear on draw:")
+    }
+    QQC.CheckBox {
+        id: clearOnRelease
+
+        Kirigami.FormData.label: i18n("Clear on release:")
     }
 
 
